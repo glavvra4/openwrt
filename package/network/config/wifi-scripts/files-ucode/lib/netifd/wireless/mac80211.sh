@@ -118,16 +118,15 @@ function setup_phy(phy, config, data) {
 }
 
 function iw_htmode(config) {
-	let suffix = substr(config.htmode, 3);
-	if (suffix == "40+" || suffix == "40-")
-		return "HT" + suffix;
-
 	switch (config.htmode ?? "NONE") {
 	case "HT20":
 	case "VHT20":
 	case "HE20":
 	case "EHT20":
 		return "HT20";
+	case "HT40+":
+	case "HT40-":
+		return config.htmode;
 	case "HT40":
 	case "VHT40":
 	case "HE40":
