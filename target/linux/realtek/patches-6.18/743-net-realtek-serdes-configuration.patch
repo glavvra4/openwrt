@@ -68,7 +68,7 @@ Signed-off-by: Damien Dejean <dam.dejean@gmail.com>
 +
 +	ret = phy_read_mmd_poll_timeout(phydev, MDIO_MMD_VEND1,
 +					RTL8224_VND1_SERDES_CMD, val,
-+					!(val & BIT(15)), 500, 500000000,
++					!(val & BIT(15)), 500, 500000,
 +					false);
 +	if (ret < 0)
 +		return ret;
@@ -93,7 +93,7 @@ Signed-off-by: Damien Dejean <dam.dejean@gmail.com>
 +
 +	return phy_read_mmd_poll_timeout(phydev, MDIO_MMD_VEND1,
 +					 RTL8224_VND1_SERDES_CMD, tmp,
-+					 !(tmp & BIT(15)), 500, 500000000,
++					 !(tmp & BIT(15)), 500, 500000,
 +					 false);
 +}
 +
