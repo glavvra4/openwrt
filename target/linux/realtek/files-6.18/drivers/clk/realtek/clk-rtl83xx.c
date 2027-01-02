@@ -813,10 +813,12 @@ static void __init rtcl_probe_early(struct device_node *np)
 	if (rtcl_ccu_create(np))
 		return;
 
-	if (rtcl_ccu_register_clocks())
+	if (rtcl_ccu_register_clocks()) {
 		kfree(rtcl_ccu);
-	else
+		rtcl_ccu = NULL;
+	} else {
 		rtcl_ccu_log_early();
+	}
 }
 
 CLK_OF_DECLARE_DRIVER(rtl838x_clk, "realtek,rtl8380-clock", rtcl_probe_early);
