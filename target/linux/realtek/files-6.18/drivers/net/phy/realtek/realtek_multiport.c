@@ -1083,6 +1083,14 @@ static int rtl8214fc_sfp_insert(void *upstream, const struct sfp_eeprom_id *id)
 	phy_interface_t iface;
 
 	caps = sfp_get_module_caps(phydev->sfp_bus);
+
+	/* The fibre side runs 1000BASE-X only; 1000BASE-T modules can use it on their host side */
+	if (!linkmode_test_bit(ETHTOOL_LINK_MODE_1000baseX_Full_BIT, caps->link_modes) &&
+	    !linkmode_test_bit(ETHTOOL_LINK_MODE_1000baseT_Full_BIT, caps->link_modes)) {
+		phydev_err(phydev, "SFP module without 1000BASE-X or 1000BASE-T is not supported\n");
+		return -EINVAL;
+	}
+
 	iface = sfp_select_interface(phydev->sfp_bus, caps->link_modes);
 
 	phydev_info(phydev, "%s SFP module inserted\n", phy_modes(iface));
