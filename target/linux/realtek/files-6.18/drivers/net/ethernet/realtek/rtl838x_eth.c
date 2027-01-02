@@ -1862,9 +1862,14 @@ static int rteth_probe(struct platform_device *pdev)
 	ctrl->dev = dev;
 	ctrl->cfg = cfg;
 
-	ctrl->map = syscon_node_to_regmap(dn->parent);
+	/* Older device trees have the ethernet node below the switch node */
+	if (of_property_present(dn, "realtek,switch"))
+		ctrl->map = syscon_regmap_lookup_by_phandle(dn, "realtek,switch");
+	else
+		ctrl->map = syscon_node_to_regmap(dn->parent);
 	if (IS_ERR(ctrl->map))
-		return PTR_ERR(ctrl->map);
+		return dev_err_probe(&pdev->dev, PTR_ERR(ctrl->map),
+				     "no switch register map\n");
 
 	ctrl->rx_data = dmam_alloc_coherent(&pdev->dev, sizeof(struct rteth_rx_data) * RTETH_RX_RINGS,
 					    &ctrl->rx_dma, GFP_KERNEL);
